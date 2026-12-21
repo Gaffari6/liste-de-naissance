@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de Liste de Naissance Personnalisée (Gratuit)</title>
+<meta name="description" content="Générez votre liste de naissance complète et cochable selon votre logement, budget et style de vie : 70+ articles classés indispensable, utile ou optionnel, avec quantités.">
+<link rel="canonical" href="https://gaffari6.github.io/liste-de-naissance/">
+<meta property="og:title" content="Générateur de Liste de Naissance Gratuit">
+<meta property="og:description" content="Répondez à 5 questions, obtenez votre liste de naissance personnalisée avec quantités et cases à cocher.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Générateur de Liste de Naissance",
+  "url":"https://gaffari6.github.io/liste-de-naissance/",
+  "applicationCategory":"LifestyleApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>👶</span> Liste-De-Naissance.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="budget.html">Budget</a>
+      <a href="vetements.html">Vêtements</a>
+      <a href="sac-maternite.html">Sac de maternité</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Générateur de <em>Liste de Naissance</em> Personnalisée</h1>
+    <p class="lead">5 questions sur votre quotidien et l'outil génère une liste complète, cochable et rangée par catégorie — avec les quantités recommandées et le vrai prioritaire à côté de chaque article.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- QUESTIONNAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre situation en 5 questions</h2>
+
+        <div class="field">
+          <label for="q1">1. Votre logement</label>
+          <select id="q1">
+            <option value="studio">Studio / T2</option>
+            <option value="t3">T3 (2 chambres)</option>
+            <option value="t4" selected>T4 et plus (3 chambres et +)</option>
+            <option value="maison">Maison (avec escalier)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="q2">2. Enfants déjà à la maison</label>
+          <select id="q2">
+            <option value="0" selected>Premier enfant</option>
+            <option value="1">1 enfant</option>
+            <option value="2">2 enfants</option>
+            <option value="3">3 enfants ou plus</option>
+          </select>
+          <p class="hint">Les vêtements et l'équipement de base se transmettent : la liste s'adapte.</p>
+        </div>
+
+        <div class="field">
+          <label for="q3">3. Votre budget</label>
+          <select id="q3">
+            <option value="serre">Serré — on cible le strict nécessaire</option>
+            <option value="moyen" selected>Moyen — l'essentiel + quelques confort</option>
+            <option value="confort">Confortable — on ne se prive pas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="q4">4. Votre style de vie</label>
+          <select id="q4">
+            <option value="ville" selected>Ville — transports en commun, marche à pied</option>
+            <option value="banlieue">Banlieue — voiture, quelques déplacements</option>
+            <option value="campagne">Campagne — distances, moins de commerces</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="q5">5. Saison prévue de la naissance</label>
+          <select id="q5">
+            <option value="printemps-ete">Printemps / été</option>
+            <option value="automne-hiver" selected>Automne / hiver</option>
+          </select>
+        </div>
+
+        <button class="btn" id="calc" type="button">Générer ma liste →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Tout réinitialiser</button>
+        <p class="hint" style="margin-top:10px">✅ Vos cases cochées sont enregistrées dans votre navigateur : votre liste vous attend au prochain passage.</p>
+      </div>
+
+      <!-- APERÇU -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre liste s'affichera ici 👇<br>Répondez aux 5 questions puis cliquez sur « Générer ma liste ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="count">—</div>
+            <div class="cup" id="countLabel">articles recommandés</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="progress-bar"><div id="bar" style="width:0%">0 %</div></div>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Cochez au fur et à mesure : la liste se sauvegarde automatiquement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTE GÉNÉRÉE -->
+  <section class="block" id="listSection" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <h2 style="margin:0">Votre liste de naissance</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn secondary" id="checkAll" type="button" style="width:auto;padding:9px 16px;font-size:.9rem">Tout cocher</button>
+          <button class="btn secondary" id="uncheckAll" type="button" style="width:auto;padding:9px 16px;font-size:.9rem">Tout décocher</button>
+          <button class="btn secondary" id="printList" type="button" style="width:auto;padding:9px 16px;font-size:.9rem">🖨️ Imprimer</button>
+        </div>
+      </div>
+      <div class="progress-bar" style="margin-top:16px"><div id="bar2" style="width:0%">0 %</div></div>
+      <p class="hint" id="progressText">0 article coché sur 0</p>
+      <div class="checklist" id="list"></div>
+    </div>
+  </section>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="budget.html">
+        <div class="ico">💶</div>
+        <h3>Calculateur de budget</h3>
+        <p>Nombre d'invités × type de liste : estimez le budget total et sa répartition.</p>
+      </a>
+      <a class="tool-card" href="vetements.html">
+        <div class="ico">👕</div>
+        <h3>Quantités de vêtements</h3>
+        <p>Combien de bodies, pyjamas et chaussettes acheter selon l'âge et la saison.</p>
+      </a>
+      <a class="tool-card" href="sac-maternite.html">
+        <div class="ico">🧳</div>
+        <h3>Sac de maternité</h3>
+        <p>Checklist cochable des 40 essentiels à glisser avant la date prévue.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>FAQ liste de naissance</h3>
+        <p>Quoi mettre, quoi refuser, quand l'envoyer, comment gérer les doublons.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment préparer une liste de naissance qui sert vraiment ?</h2>
+      <p>Une bonne liste de naissance ne s'écrit pas en une soirée devant un catalogue : elle se construit à partir de <strong>votre réel quotidien</strong>. Un couple en studio à Paris n'a pas besoin des mêmes quantités qu'une famille de trois enfants en maison avec jardin. C'est exactement ce que prend en compte ce générateur : <strong>5 questions, 70+ articles, et des quantités recalculées</strong> pour votre situation.</p>
+      <ol>
+        <li><strong>Le logement</strong> détermine l'encombrement : un studio supprime le berceau double, limite les poubelles de couches et impose des produits compacts.</li>
+        <li><strong>Les enfants déjà présents</strong> réduisent fortement la liste : les vêtements, la poussette et la chaise haute se transmettent. On achète surtout du neuf pour l'hygiène et la sécurité.</li>
+        <li><strong>Le budget</strong> sert à trancher entre indispensable, utile et optionnel — notre code couleur le dit clairement pour chaque ligne.</li>
+        <li><strong>Le style de vie</strong> : à pied ou en voiture, on n'emporte pas les mêmes accessoires (porte-bébé, étui isotherme, miroir de sécurité…).</li>
+        <li><strong>La saison</strong> ajuste les quantités de vêtements : un bébé d'hiver a besoin de couches chaudes, un bébé d'été de maillots et de protection solaire.</li>
+      </ol>
+
+      <h3>La règle des 3 colonnes : indispensable, utile, optionnel</h3>
+      <ul>
+        <li><strong>Indispensable (vert)</strong> : ce qui doit être prêt le jour du retour à la maison. Ni négociable, ni remplaçable.</li>
+        <li><strong>Utile (orange)</strong> : ça change radicalement le quotidien, mais une solution de repli existe (une lessive plus fréquente, un prêtoire familial…).</li>
+        <li><strong>Optionnel (gris)</strong> : le confort en plus. En budget serré, ces lignes disparaissent de la liste — c'est là qu'on gagne 150 à 300 €.</li>
+      </ul>
+
+      <div class="notice">
+        💡 <strong>Le vrai secret : envoyez la liste tard.</strong> Rien avant le 5<sup>e</sup> mois, et idéalement après l'échographie de morphologie (22 SA), quand le sexe et la taille du bébé sont connus. Les invités achètent alors des vêtements à la bonne saison et à la bonne taille.
+      </div>
+
+      <h3>Combien d'articles mettre sur sa liste ?</h3>
+      <p>Entre <strong>25 et 40 lignes</strong> est l'idéal : assez pour que chacun trouve son budget, pas assez pour noyer vos invités. Notre générateur produit la liste complète mais vous pouvez n'en partager qu'une sélection — l'essentiel est que chaque article affiche sa <strong>quantité</strong> : « bodies taille 3 mois : 6 » évite les sept doublons qui arrivent le jour J.</p>
+      <p>Pour budgéter, utilisez le <a href="budget.html">calculateur de budget</a> ; pour les quantités de vêtements, le <a href="vetements.html">compteur de vêtements</a> ; et n'oubliez pas le <a href="sac-maternite.html">sac de maternité</a> à préparer avant 37 SA.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Quand envoyer sa liste de naissance ?</summary>
+      <p>Après le <strong>5 mois</strong>, et idéalement après l'échographie de morphologie (22 SA). Trop tôt, vous vous exposez aux retours « on ne savait pas la taille » ; trop tard, les invités achètent dans l'urgence. Un message type avec un lien vers cette liste suffit.</p>
+    </details>
+    <details>
+      <summary>Combien d'articles mettre sur la liste ?</summary>
+      <p><strong>25 à 40 lignes</strong> couvrent 95 % des besoins. Trop d'articles découragent, trop peu augmentent les doublons. Indiquez toujours la <strong>quantité</strong> souhaitée à côté de chaque article.</p>
+    </details>
+    <details>
+      <summary>Quels sont les vrais indispensables ?</summary>
+      <p>Le siège auto (obligatoire dès la sortie de maternité), le lit à barreaux, les couches, les biberons, les corps et pyjamas, une serviette avec capuche, le sac à langer et une poussette. Tout le reste se rachète ou se prête.</p>
+    </details>
+    <details>
+      <summary>Faut-il demander de l'argent plutôt que des objets ?</summary>
+      <p>C'est souvent le plus pratique : une cagnotte en ligne (pour le siège auto ou la poussette, gros postes à 200-500 €) évite les objets inutilisés. Beaucoup de parents combinent : une cagnotte + une courte liste d'essentiels.</p>
+    </details>
+    <details>
+      <summary>Que faire des articles dont on n'a pas besoin ?</summary>
+      <p>Précisez dès le départ ce que vous possédez déjà (si vous avez un premier enfant, marquez « déjà eu » dans la liste). Pour le reste : retour en magasin avec ticket, revente sur leboncoin, ou don à une association. Ne gardez jamais un encombrant « par politesse ».</p>
+    </details>
+    <details>
+      <summary>Quelles tailles de vêtements prévoir ?</summary>
+      <p>Préparez surtout de la <strong>taille 3 mois et 6 mois</strong> : les nouveau-nés débordent du 0 mois en quelques semaines. Un petit lot de taille naissance suffit. Voir notre <a href="vetements.html">compteur de quantités</a> pour le détail.</p>
+    </details>
+    <details>
+      <summary>Les listes de naissance sont-elles obligatoires ?</summary>
+      <p>Aucune obligation : c'est une aide à l'organisation, très utile pour éviter les sept poussettes identiques. L'essentiel est d'en parler simplement à votre entourage — un message court, sans pression.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Liste-De-Naissance.fr est un outil 100 % gratuit et indépendant. Votre liste reste dans votre navigateur : rien n'est envoyé, rien n'est publié.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de liste</a>
+      <a href="budget.html">Calculateur de budget</a>
+      <a href="vetements.html">Quantités de vêtements</a>
+      <a href="sac-maternite.html">Sac de maternité</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Liste-De-Naissance.fr — Tous droits réservés · Outil indicatif, à adapter à votre situation.</div>
+</footer>
+
+<script>
+(function(){
+  // ---- BASE D'ARTICLES (70+) ----
+  // prio: ind = indispensable, ut = utile, opt = optionnel
+  // qty(c) : quantité selon le contexte ; passDown : se transmet d'un enfant à l'autre
+  var ITEMS = [
+    // CHAMBRE
+    {cat:"Chambre", name:"Lit à barreaux", prio:"ind", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Matelas + protection de matelas", prio:"ind", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Drap housse", prio:"ind", qty:function(){return 2;}},
+    {cat:"Chambre", name:"Drap de lit", prio:"ut", qty:function(){return 2;}, passDown:true},
+    {cat:"Chambre", name:"Couverture de lit", prio:"ut", qty:function(){return 2;}, passDown:true},
+    {cat:"Chambre", name:"Oreiller anti-reflux", prio:"ut", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Veilleuse", prio:"ut", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Babyphone / moniteur pour bébé", prio:"ut", qty:function(c){return c.budget==="confort"?2:1;}},
+    {cat:"Chambre", name:"Table à langer", prio:"ind", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Panier de rangement pour le change", prio:"ut", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Barrière de sécurité (escalier)", prio:"ind", qty:function(c){return (c.logement==="maison"||c.logement==="t4")?1:0;}, when:function(c){return c.logement==="maison"||c.logement==="t4";}},
+    {cat:"Chambre", name:"Thermomètre d'ambiance", prio:"ut", qty:function(){return 1;}},
+    {cat:"Chambre", name:"Rideaux occultants", prio:"ut", qty:function(c){return c.logement==="studio"?1:2;}, passDown:true},
+    {cat:"Chambre", name:"Transat / dossier d'éveil", prio:"opt", qty:function(){return 1;}, passDown:true},
+    {cat:"Chambre", name:"Écouteurs insonorisants pour parents", prio:"opt", qty:function(){return 1;}, budgetOnly:"confort"},
+
+    // CHANGE
+    {cat:"Change", name:"Couches taille naissance (lot de 40+)", prio:"ind", qty:function(c){return c.enfants===0?4:3;}},
+    {cat:"Change", name:"Lingettes (paquets)", prio:"ind", qty:function(){return 6;}},
+    {cat:"Change", name:"Crème change", prio:"ind", qty:function(){return 2;}},
+    {cat:"Change", name:"Sacs à langer étanches", prio:"ind", qty:function(){return 2;}},
+    {cat:"Change", name:"Tapis de change", prio:"ut", qty:function(){return 1;}},
+    {cat:"Change", name:"Langes en coton", prio:"ind", qty:function(){return 6;}},
+    {cat:"Change", name:"Couverture de change de rechange", prio:"ut", qty:function(){return 2;}, passDown:true},
+    {cat:"Change", name:"Panier à linge", prio:"ut", qty:function(){return 1;}},
+    {cat:"Change", name:"Coussin de change", prio:"opt", qty:function(){return 1;}},
+    {cat:"Change", name:"Poubelle à couches", prio:"ut", qty:function(c){return c.logement==="studio"?0:1;}, when:function(c){return c.logement!=="studio";}},
+
+    // REPAS
+    {cat:"Repas", name:"Biberons anti-colique (240 ml)", prio:"ind", qty:function(c){return c.enfants===0?6:4;}},
+    {cat:"Repas", name:"Tétines (lot)", prio:"ind", qty:function(){return 4;}},
+    {cat:"Repas", name:"Bavoirs", prio:"ind", qty:function(){return 8;}},
+    {cat:"Repas", name:"Linge de table / bavoirs longs", prio:"ut", qty:function(){return 4;}},
+    {cat:"Repas", name:"Stérilisateur", prio:"ut", qty:function(){return 1;}},
+    {cat:"Repas", name:"Étui isotherme pour biberons", prio:"ut", qty:function(c){return c.deplacement==="ville"?1:0;}, when:function(c){return c.deplacement==="ville"||c.deplacement==="campagne";}},
+    {cat:"Repas", name:"Sac isotherme de transport", prio:"ut", qty:function(){return 1;}},
+    {cat:"Repas", name:"Coussin d'allaitement", prio:"ut", qty:function(){return 1;}},
+    {cat:"Repas", name:"Assiette ventouse + couvert enfant", prio:"ut", qty:function(){return 1;}, passDown:true},
+    {cat:"Repas", name:"Gobelet d'apprentissage", prio:"ut", qty:function(){return 2;}, passDown:true},
+    {cat:"Repas", name:"Réchauffeur de biberon", prio:"opt", qty:function(){return 1;}},
+    {cat:"Repas", name:"Babycook / cuiseur-vapeur", prio:"opt", qty:function(){return 1;}, passDown:true},
+    {cat:"Repas", name:"Machine à préparer le biberon", prio:"opt", qty:function(){return 1;}, budgetOnly:"confort"},
+    {cat:"Repas", name:"Chaise haute", prio:"ut", qty:function(){return 1;}, passDown:true},
+
+    // PROMENADE
+    {cat:"Promenade", name:"Poussette", prio:"ind", qty:function(){return 1;}},
+    {cat:"Promenade", name:"Siège auto (i-Size)", prio:"ind", qty:function(){return 1;}},
+    {cat:"Promenade", name:"Sac à langer", prio:"ind", qty:function(){return 1;}},
+    {cat:"Promenade", name:"Couverture de promenade", prio:"ind", qty:function(){return 2;}, passDown:true},
+    {cat:"Promenade", name:"Porte-bébé / harnais", prio:"ut", qty:function(){return 1;}},
+    {cat:"Promenade", name:"Miroir de sécurité (siège arrière)", prio:"ut", qty:function(){return 1;}},
+    {cat:"Promenade", name:"Protège-pluie de poussette", prio:"ut", qty:function(c){return c.saison==="automne-hiver"?1:0;}, when:function(c){return c.saison==="automne-hiver";}},
+    {cat:"Promenade", name:"Couffe / sac de couchage", prio:"ut", qty:function(c){return c.saison==="automne-hiver"?1:0;}, when:function(c){return c.saison==="automne-hiver";}},
+    {cat:"Promenade", name:"Parasol de poussette", prio:"ut", qty:function(c){return c.saison==="printemps-ete"?1:0;}, when:function(c){return c.saison==="printemps-ete";}},
+    {cat:"Promenade", name:"Support isotherme pour biberon", prio:"ut", qty:function(){return 1;}},
+    {cat:"Promenade", name:"Transat de promenade", prio:"opt", qty:function(){return 1;}, passDown:true},
+    {cat:"Promenade", name:"Poussette double", prio:"opt", qty:function(c){return c.enfants>=2?1:0;}, when:function(c){return c.enfants>=2;}},
+
+    // TOILETTE
+    {cat:"Toilette", name:"Bain de bébé", prio:"ind", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Lange / couche de bain", prio:"ind", qty:function(){return 2;}},
+    {cat:"Toilette", name:"Serviette de bain avec capuche", prio:"ind", qty:function(){return 3;}},
+    {cat:"Toilette", name:"Thermomètre de bain", prio:"ind", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Shampooing doux pour bébé", prio:"ind", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Sérum physiologique (flacons)", prio:"ind", qty:function(){return 2;}},
+    {cat:"Toilette", name:"Huile de massage / lait pour bébé", prio:"ut", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Crème visage bébé", prio:"ut", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Aspirateur de nez (mucolyse)", prio:"ut", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Brosse à cheveux douce", prio:"ut", qty:function(){return 1;}, passDown:true},
+    {cat:"Toilette", name:"Lot de soins (ciseaux arrondis, coupe-ongles)", prio:"ut", qty:function(){return 1;}},
+    {cat:"Toilette", name:"Gants de toilette", prio:"ut", qty:function(){return 4;}},
+    {cat:"Toilette", name:"Lotion hydratante", prio:"opt", qty:function(){return 1;}},
+
+    // VÊTEMENTS
+    {cat:"Vêtements", name:"Bodies manches courtes", prio:"ind", qty:function(c){var q=c.enfants===0?8:5; return q;}, passDown:true},
+    {cat:"Vêtements", name:"Bodies manches longues", prio:"ind", qty:function(c){return (c.enfants===0?6:4) + (c.saison==="automne-hiver"?2:0);}, passDown:true},
+    {cat:"Vêtements", name:"Pyjamas / dortoirs", prio:"ind", qty:function(c){return c.enfants===0?6:4;}, passDown:true},
+    {cat:"Vêtements", name:"Couverture de naissance", prio:"ind", qty:function(){return 1;}},
+    {cat:"Vêtements", name:"Chaussettes", prio:"ut", qty:function(){return 6;}, passDown:true},
+    {cat:"Vêtements", name:"Gants anti-griffes", prio:"ut", qty:function(){return 2;}},
+    {cat:"Vêtements", name:"Bonnets", prio:"ut", qty:function(c){return c.saison==="automne-hiver"?3:1;}, passDown:true},
+    {cat:"Vêtements", name:"Veste / manteau de sortie", prio:"ind", qty:function(c){return c.saison==="automne-hiver"?2:1;}, passDown:true},
+    {cat:"Vêtements", name:"Pull / cardigan", prio:"ut", qty:function(c){return c.saison==="automne-hiver"?3:1;}, passDown:true},
+    {cat:"Vêtements", name:"Collants / bas", prio:"ut", qty:function(c){return c.saison==="automne-hiver"?4:0;}, when:function(c){return c.saison==="automne-hiver";}},
+    {cat:"Vêtements", name:"Salopette / combinaison doublée", prio:"ut", qty:function(c){return c.saison==="automne-hiver"?2:0;}, when:function(c){return c.saison==="automne-hiver";}},
+    {cat:"Vêtements", name:"Maillot de bain", prio:"ut", qty:function(c){return c.saison==="printemps-ete"?2:0;}, when:function(c){return c.saison==="printemps-ete";}},
+    {cat:"Vêtements", name:"Pyjama d'éveil / sac de couchage", prio:"ut", qty:function(){return 2;}, passDown:true},
+    {cat:"Vêtements", name:"Lot de naissance (3 à 6 pièces)", prio:"ut", qty:function(){return 1;}},
+    {cat:"Vêtements", name:"Chaussons premières pas", prio:"opt", qty:function(){return 1;}, passDown:true},
+    {cat:"Vêtements", name:"Robe / tenue de sortie", prio:"opt", qty:function(){return 2;}},
+    {cat:"Vêtements", name:"Couverture anti-moustique / moustiquaire", prio:"opt", qty:function(){return 1;}, when:function(c){return c.saison==="printemps-ete";}}
+  ];
+
+  var STORAGE_Q = "ln_questionnaire_v1";
+  var STORAGE_C = "ln_checks_v1";
+
+  var ids = ["q1","q2","q3","q4","q5"];
+
+  function getContext(){
+    return {
+      logement: document.getElementById("q1").value,
+      enfants: parseInt(document.getElementById("q2").value, 10),
+      budget: document.getElementById("q3").value,
+      deplacement: document.getElementById("q4").value,
+      saison: document.getElementById("q5").value
+    };
+  }
+
+  function saveQ(ctx){
+    try{ localStorage.setItem(STORAGE_Q, JSON.stringify(ctx)); }catch(e){}
+  }
+  function loadQ(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_Q) || "null"); }catch(e){ return null; }
+  }
+  function loadChecks(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_C) || "{}"); }catch(e){ return {}; }
+  }
+  function saveChecks(o){
+    try{ localStorage.setItem(STORAGE_C, JSON.stringify(o)); }catch(e){}
+  }
+
+  function buildItems(ctx){
+    var out = [];
+    for(var i = 0; i < ITEMS.length; i++){
+      var it = ITEMS[i];
+      if(it.when && !it.when(ctx)) continue;
+      if(it.budgetOnly && ctx.budget !== it.budgetOnly) continue;
+      if(it.budgetOnly && ctx.budget === "confort" && it.budgetOnly !== "confort") continue;
+      if(ctx.budget === "serre" && it.prio === "opt" && !it.budgetOnly) continue;
+      var q = it.qty(ctx);
+      if(it.passDown && ctx.enfants > 0){
+        var f = ctx.enfants === 1 ? 0.7 : (ctx.enfants === 2 ? 0.55 : 0.45);
+        q = Math.max(1, Math.round(q * f));
+      }
+      if(q <= 0) continue;
+      out.push({
+        id: "a" + i,
+        cat: it.cat,
+        name: it.name,
+        prio: it.prio,
+        qty: q,
+        passDown: !!it.passDown
+      });
+    }
+    return out;
+  }
+
+  function prioLabel(p){
+    return p === "ind" ? '<span class="prio ind">Indispensable</span>' :
+           p === "ut" ? '<span class="prio utile">Utile</span>' :
+                        '<span class="prio opt">Optionnel</span>';
+  }
+
+  function renderList(items, checks){
+    var cats = [];
+    var byCat = {};
+    for(var i = 0; i < items.length; i++){
+      var it = items[i];
+      if(!byCat[it.cat]){ byCat[it.cat] = []; cats.push(it.cat); }
+      byCat[it.cat].push(it);
+    }
+
+    var html = "";
+    for(var c = 0; c < cats.length; c++){
+      html += '<div class="cl-cat"><h3>' + cats[c] + ' <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(' + byCat[cats[c]].length + ' articles)</span></h3>';
+      var list = byCat[cats[c]];
+      for(var j = 0; j < list.length; j++){
+        var it = list[j];
+        var checked = checks[it.id] ? " checked" : "";
+        html += '<div class="cl-item' + (checks[it.id] ? " checked" : "") + '" id="row-' + it.id + '">' +
+          '<input type="checkbox" id="chk-' + it.id + '" data-id="' + it.id + '"' + checked + '>' +
+          '<label for="chk-' + it.id + '">' + it.name +
+            '<span class="desc">Quantité recommandée : ' + it.qty +
+            (it.passDown ? ' · se transmet d\'un enfant à l\'autre' : '') + '</span>' +
+          '</label>' +
+          '<span class="qty">×' + it.qty + '</span>' + prioLabel(it.prio) +
+          '</div>';
+      }
+      html += '</div>';
+    }
+    document.getElementById("list").innerHTML = html;
+
+    var boxes = document.querySelectorAll('#list input[type=checkbox]');
+    for(var b = 0; b < boxes.length; b++){
+      boxes[b].addEventListener("change", onCheck);
+    }
+  }
+
+  function updateProgress(items, checks){
+    var total = items.length, done = 0;
+    for(var i = 0; i < items.length; i++){ if(checks[items[i].id]) done++; }
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    var bar = document.getElementById("bar");
+    var bar2 = document.getElementById("bar2");
+    if(bar){ bar.style.width = pct + "%"; bar.textContent = pct + " %"; }
+    if(bar2){ bar2.style.width = pct + "%"; bar2.textContent = pct + " %"; }
+    var pt = document.getElementById("progressText");
+    if(pt) pt.textContent = done + " article" + (done > 1 ? "s" : "") + " coché" + (done > 1 ? "s" : "") + " sur " + total;
+    var cnt = document.getElementById("count");
+    if(cnt) cnt.textContent = done + " / " + total;
+  }
+
+  var currentItems = [];
+
+  function onCheck(e){
+    var checks = loadChecks();
+    var id = e.target.getAttribute("data-id");
+    if(e.target.checked) checks[id] = 1; else delete checks[id];
+    saveChecks(checks);
+    var row = document.getElementById("row-" + id);
+    if(row) row.classList.toggle("checked", e.target.checked);
+    updateProgress(currentItems, checks);
+  }
+
+  function generate(){
+    var ctx = getContext();
+    saveQ(ctx);
+    var items = buildItems(ctx);
+    var checks = loadChecks();
+    currentItems = items;
+
+    renderList(items, checks);
+
+    var ind = 0, ut = 0, opt = 0;
+    for(var i = 0; i < items.length; i++){
+      if(items[i].prio === "ind") ind++;
+      else if(items[i].prio === "ut") ut++;
+      else opt++;
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("count").textContent = items.length;
+    document.getElementById("countLabel").textContent = "articles recommandés";
+    document.getElementById("resultSub").textContent =
+      "dont " + ind + " indispensables, " + ut + " utiles et " + opt + " optionnels pour votre situation.";
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Indispensables<b>' + ind + '</b></div>' +
+      '<div class="eq">Utiles<b>' + ut + '</b></div>' +
+      '<div class="eq">Optionnels<b>' + opt + '</b></div>' +
+      '<div class="eq">Enfants à la maison<b>' + ctx.enfants + '</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(ctx.budget === "serre"){
+      warn.style.display = "block";
+      warn.textContent = "💡 Budget serré : les articles optionnels ont été masqués. Vous économisez ainsi les postes les plus faciles à prêter ou à louer.";
+    } else if(ctx.budget === "confort"){
+      warn.style.display = "block";
+      warn.textContent = "✨ Budget confortable : les articles de confort (moniteur vidéo, machine à biberon…) ont été ajoutés à la liste.";
+    } else if(ctx.enfants > 0){
+      warn.style.display = "block";
+      warn.textContent = "♻️ Avec " + ctx.enfants + " enfant(s) déjà à la maison, les quantités de vêtements et d'équipement ont été réduites : privilégiez le neuf pour l'hygiène et la sécurité.";
+    } else {
+      warn.style.display = "none";
+    }
+
+    updateProgress(items, checks);
+
+    document.getElementById("listSection").style.display = "block";
+    document.getElementById("listSection").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.getElementById("calc").addEventListener("click", generate);
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if(!confirm("Effacer votre liste et toutes les cases cochées ?")) return;
+    try{ localStorage.removeItem(STORAGE_Q); localStorage.removeItem(STORAGE_C); }catch(e){}
+    document.getElementById("q1").value = "t4";
+    document.getElementById("q2").value = "0";
+    document.getElementById("q3").value = "moyen";
+    document.getElementById("q4").value = "ville";
+    document.getElementById("q5").value = "automne-hiver";
+    currentItems = [];
+    document.getElementById("listSection").style.display = "none";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+
+  document.getElementById("checkAll").addEventListener("click", function(){
+    var checks = loadChecks();
+    for(var i = 0; i < currentItems.length; i++) checks[currentItems[i].id] = 1;
+    saveChecks(checks);
+    renderList(currentItems, checks);
+    updateProgress(currentItems, checks);
+  });
+  document.getElementById("uncheckAll").addEventListener("click", function(){
+    saveChecks({});
+    renderList(currentItems, {});
+    updateProgress(currentItems, {});
+  });
+  document.getElementById("printList").addEventListener("click", function(){ window.print(); });
+
+  // Restaure le questionnaire et la liste si déjà utilisés
+  var saved = loadQ();
+  if(saved){
+    if(saved.logement) document.getElementById("q1").value = saved.logement;
+    if(saved.enfants !== undefined) document.getElementById("q2").value = String(saved.enfants);
+    if(saved.budget) document.getElementById("q3").value = saved.budget;
+    if(saved.deplacement) document.getElementById("q4").value = saved.deplacement;
+    if(saved.saison) document.getElementById("q5").value = saved.saison;
+    generate();
+  }
+})();
+</script>
+
+</body>
+</html>

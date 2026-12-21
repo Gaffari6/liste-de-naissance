@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combien de vêtements de naissance acheter ? Compteur par quantité</title>
+<meta name="description" content="Comptez les quantités de vêtements à acheter pour un nouveau-né : bodies, pyjamas, chaussettes, manteau — selon la saison, la fréquence de lavage et les enfants déjà à la maison.">
+<link rel="canonical" href="https://gaffari6.github.io/liste-de-naissance/vetements.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>👶</span> Liste-De-Naissance.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="budget.html">Budget</a>
+      <a href="vetements.html">Vêtements</a>
+      <a href="sac-maternite.html">Sac de maternité</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Quantités de vêtements</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Compteur de <em>Vêtements de Naissance</em></h1>
+    <p class="lead">Combien de bodies, pyjamas et chaussettes faut-il vraiment ? Répondez à 4 questions : le tableau se recalcule avec les quantités exactes à acheter.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre situation</h2>
+
+        <div class="field">
+          <label for="wash">1. Nombre de lessives par semaine</label>
+          <select id="wash">
+            <option value="3">3 (une tous les 2-3 jours)</option>
+            <option value="5" selected>5 (presque tous les jours)</option>
+            <option value="7">7 (tous les jours)</option>
+          </select>
+          <p class="hint">C'est le facteur n°1 : moins on lave, plus il faut de vêtements.</p>
+        </div>
+
+        <div class="field">
+          <label for="season">2. Saison des premiers mois</label>
+          <select id="season">
+            <option value="printemps-ete">Printemps / été</option>
+            <option value="automne-hiver" selected>Automne / hiver</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="kids">3. Enfants déjà à la maison</label>
+          <select id="kids">
+            <option value="0" selected>Premier enfant</option>
+            <option value="1">1 enfant (vêtements transmis)</option>
+            <option value="2">2 enfants ou plus</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="size">4. Taille à la naissance</label>
+          <select id="size">
+            <option value="normal" selected>Naissance standard (3-3,5 kg)</option>
+            <option value="premature">Prématuré (moins de 37 SA)</option>
+            <option value="large">Gros bébé (plus de 4 kg)</option>
+          </select>
+          <p class="hint">Un gros bébé dépasse la taille naissance en 3-4 semaines : privilégiez la taille 3 mois.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer les quantités →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre tableau s'affichera ici 👇<br>Choisissez vos options puis cliquez sur « Calculer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="total" style="font-size:2.8rem">—</div>
+            <div class="cup" id="totalLabel">pièces à prévoir</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Les tailles « naissance » et « 3 mois » suffisent pour les 6 premiers mois.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="tableSection" style="display:none">
+    <div class="card">
+      <h2>Votre tableau de quantités</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th class="left">Article</th><th>Quantité</th><th class="left">Conseil d'achat</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      </div>
+      <div class="notice">📏 <strong>Quelles tailles acheter ?</strong> 30 % en taille naissance, <strong>50 % en taille 3 mois</strong>, 20 % en taille 6 mois. Achetez des marques neutres : elles se revendent et se transmettent plus facilement.</div>
+    </div>
+
+    <div class="card">
+      <h2>Pourquoi ces quantités varient autant ?</h2>
+      <p>Un nouveau-né change de vêtement <strong>1 à 3 fois par jour</strong> : régurgitations, couche débordante, salive… La variable décisive est donc la <strong>fréquence de lessive</strong>. Avec 5 lessives par semaine, 8 bodies suffisent ; avec 3, il en faut 13. C'est la première chose à vérifier avant de remplir le panier.</p>
+      <p>La <strong>saison</strong> ajoute ou retire des couches : un bébé d'hiver a besoin de corps manches longues, de pulls, de collants et d'un manteau doublé ; un bébé d'été se passe de collants et de salopettes, mais réclame des maillots et des protections solaires.</p>
+      <p>Enfin, les <strong>enfants déjà à la maison</strong> réduisent nettement les quantités : les corps, pyjamas et chaussettes se transmettent (comptez environ 30 % de moins pour un deuxième enfant, 45 % pour un troisième). Gardez le neuf pour l'hygiène : lingettes, serviettes, literie et biberons.</p>
+      <p style="text-align:center;margin-top:18px"><a class="btn" style="width:auto;display:inline-block;text-decoration:none" href="index.html">Générer ma liste de naissance complète →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Liste-De-Naissance.fr est un outil 100 % gratuit et indépendant. Votre liste reste dans votre navigateur : rien n'est envoyé, rien n'est publié.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de liste</a>
+      <a href="budget.html">Calculateur de budget</a>
+      <a href="vetements.html">Quantités de vêtements</a>
+      <a href="sac-maternite.html">Sac de maternité</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Liste-De-Naissance.fr — Tous droits réservés · Outil indicatif, à adapter à votre situation.</div>
+</footer>
+
+<script>
+(function(){
+  // base = quantités pour 3 lessives/semaine, enfant unique, saison froide
+  var LINES = [
+    {name:"Bodies manches courtes", base:9, winter:0, summer:1, advice:"Prévoir 1 à 2 par jour de change"},
+    {name:"Bodies manches longues", base:7, winter:2, summer:0, advice:"Essentiels dès les premiers froids"},
+    {name:"Pyjamas / dortoirs", base:6, winter:1, summer:0, advice:"La nuit + sieste : deux rotations minimum"},
+    {name:"Chaussettes", base:6, winter:1, summer:0, advice:"Avec anti-dérapant à partir de 6 mois"},
+    {name:"Gants anti-griffes", base:3, winter:0, summer:0, advice:"Deux paires suffisent, bébé les perd"},
+    {name:"Bonnets fins", base:2, winter:1, summer:-1, advice:"Un seul sortira de la maternité"},
+    {name:"Collants / bas", base:4, winter:1, summer:-4, advice:"Inutiles en été"},
+    {name:"Pull / cardigan", base:3, winter:1, summer:-3, advice:"Superposer plutôt que multiplier"},
+    {name:"Manteau / veste doublée", base:2, winter:0, summer:-2, advice:"Deux suffisent : un de sortie, un de rechange"},
+    {name:"Salopette / combinaison doublée", base:2, winter:0, summer:-2, advice:"Pour les sorties en poussette"},
+    {name:"Pyjamas d'éveil / sac de couchage", base:3, winter:0, summer:0, advice:"Le sac de couchage remplace la couverture"},
+    {name:"Gigoteuse (sans manches)", base:3, winter:0, summer:1, advice:"Choisir la TOG selon la température de chambre"},
+    {name:"Langes en coton", base:8, winter:0, summer:0, advice:"Le couteau suisse : épaule, change, tétée"},
+    {name:"Tenue de sortie / robe", base:2, winter:0, summer:0, advice:"Pour les photos et les visites"},
+    {name:"Maillot de bain + protection solaire", base:2, winter:-2, summer:2, advice:"Uniquement en été"}
+  ];
+
+  function render(){
+    var wash = parseInt(document.getElementById("wash").value, 10);
+    var season = document.getElementById("season").value;
+    var kids = parseInt(document.getElementById("kids").value, 10);
+    var size = document.getElementById("size").value;
+
+    var factor = 3 / wash;              // 3 lessives = quantité de base
+    if(kids === 1) factor *= 0.7;       // transmission des vêtements
+    else if(kids >= 2) factor *= 0.55;
+
+    var rows = "", total = 0, lines = 0;
+    for(var i = 0; i < LINES.length; i++){
+      var L = LINES[i];
+      var q = L.base;
+      if(season === "automne-hiver") q += L.winter;
+      else q += L.summer;
+      q = Math.round(q * factor);
+      if(q < 1) continue;
+      total += q; lines++;
+      var advice = L.advice;
+      if(size === "premature" && i < 4) advice = "Taille préma : achetez peu, bébé grossit vite.";
+      if(size === "large" && i < 4) advice = "Privilégiez la taille 3 mois directement.";
+      rows += '<tr><td class="left"><strong>' + L.name + '</strong></td><td><strong>' + q + '</strong></td><td class="left">' + advice + '</td></tr>';
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("tableSection").style.display = "block";
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("totalLabel").textContent = "pièces à prévoir (" + lines + " articles)";
+    document.getElementById("resultSub").textContent =
+      wash + " lessive" + (wash > 1 ? "s" : "") + " / semaine · " +
+      (season === "automne-hiver" ? "saison froide" : "saison chaude") + " · " +
+      (kids === 0 ? "premier enfant" : kids + " enfant(s) déjà à la maison") + ".";
+
+    var bodies = 0;
+    for(var j = 0; j < LINES.length; j++){
+      if(LINES[j].name.indexOf("Bodies") === 0){
+        var qq = LINES[j].base + (season === "automne-hiver" ? LINES[j].winter : LINES[j].summer);
+        bodies += Math.max(1, Math.round(qq * factor));
+      }
+    }
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Bodies<b>' + bodies + '</b></div>' +
+      '<div class="eq">Moins-value lavage<b>' + (factor < 1 ? "transmis" : "complet") + '</b></div>' +
+      '<div class="eq">Taille prioritaire<b>' + (size === "premature" ? "Préma" : size === "large" ? "3 mois" : "Naissance + 3 mois") + '</b></div>' +
+      '<div class="eq">Pièces totales<b>' + total + '</b></div>';
+
+    document.getElementById("tbody").innerHTML = rows;
+
+    var warn = document.getElementById("warn");
+    if(size === "premature"){
+      warn.style.display = "block";
+      warn.textContent = "🏥 Bébé prématuré : n'achetez qu'un petit lot, la taille naissance tiendra peu de temps. Beaucoup de maternités prêtent des vêtements de départ.";
+    } else if(kids > 0){
+      warn.style.display = "block";
+      warn.textContent = "♻️ Quantités réduites grâce à la transmission : concentrez le budget neuf sur les bodies du quotidien et l'hygiène.";
+    } else if(wash === 3){
+      warn.style.display = "block";
+      warn.textContent = "🧺 Avec 3 lessives par semaine, les quantités sont élevées : une machine tous les 2 jours diviserait presque par deux la liste.";
+    } else {
+      warn.style.display = "none";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("wash").value = "5";
+    document.getElementById("season").value = "automne-hiver";
+    document.getElementById("kids").value = "0";
+    document.getElementById("size").value = "normal";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("tableSection").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

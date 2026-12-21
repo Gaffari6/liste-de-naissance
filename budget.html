@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Budget de Liste de Naissance</title>
+<meta name="description" content="Estimez le budget total de votre liste de naissance selon le nombre d'invités et le type de liste, avec répartition par catégorie.">
+<link rel="canonical" href="https://gaffari6.github.io/liste-de-naissance/budget.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>👶</span> Liste-De-Naissance.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="budget.html">Budget</a>
+      <a href="vetements.html">Vêtements</a>
+      <a href="sac-maternite.html">Sac de maternité</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Calculateur de budget</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Budget de Liste de Naissance</em></h1>
+    <p class="lead">Combien vos invités vont-ils collecter ? Combien chaque article peut-il coûter ? Estimez le budget total de la naissance et sa répartition par catégorie.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre contexte</h2>
+
+        <div class="field">
+          <label for="guests">1. Nombre d'invités (personnes)</label>
+          <input type="number" id="guests" min="1" max="500" step="1" value="40" inputmode="numeric">
+          <p class="hint">Comptez les couples et les familles comme des unités distinctes si chacun offre séparément.</p>
+        </div>
+
+        <div class="field">
+          <label for="type">2. Type de liste</label>
+          <select id="type">
+            <option value="essentielle">Essentielle — 25 € moyen par invité</option>
+            <option value="complete" selected>Complète — 50 € moyen par invité</option>
+            <option value="prestige">Prestige — 85 € moyen par invité</option>
+          </select>
+          <p class="hint">Ordre de grandeur observé pour un anniversaire / baby shower en France.</p>
+        </div>
+
+        <div class="field">
+          <label for="articles">3. Nombre d'articles visés sur la liste</label>
+          <input type="number" id="articles" min="5" max="120" step="1" value="30" inputmode="numeric">
+          <p class="hint">25 à 40 lignes est la fourchette recommandée.</p>
+        </div>
+
+        <div class="field">
+          <label for="already">4. Déjà réuni (cadeaux, cagnotte, prêts)</label>
+          <input type="number" id="already" min="0" step="50" value="0" inputmode="numeric" placeholder="Ex : 300">
+        </div>
+
+        <button class="btn" id="calc" type="button">Estimer le budget →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre estimation s'affichera ici 👇</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="total" style="font-size:2.6rem">—</div>
+            <div class="cup" id="totalLabel">Budget total estimé</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Une cagnotte en ligne permet de lisser ces montants entre les gros postes (siège auto, poussette).</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Répartition indicative par catégorie</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Catégorie</th><th>Part du budget</th><th>Montant estimé</th><th>Exemples d'articles</th></tr></thead>
+        <tbody id="repartition"></tbody>
+      </table>
+      </div>
+      <p class="hint" style="margin-top:12px">Ces pourcentages sont des moyennes observées sur les listes de naissance françaises : la chambre et la promenade concentrent près de la moitié du budget.</p>
+    </div>
+
+    <div class="card">
+      <h2>Comment estimer son budget de naissance ?</h2>
+      <p>Le calcul tient en une ligne : <strong>nombre d'invités × cadeau moyen par invité = budget mobilisable</strong>. Ensuite, il faut le comparer au <strong>coût réel de l'équipement</strong>, que notre outil découpe en six catégories.</p>
+      <ol>
+        <li><strong>Comptez vos invités réels</strong> : en France, un anniversaire de naissance réunit en moyenne 20 à 60 personnes (famille proche + amis).</li>
+        <li><strong>Choisissez le niveau de la liste</strong> : une liste « essentielle » se concentre sur le nécessaire et se remplit vite ; une liste « prestige » ouvre des postes à 200-500 € (poussette haut de gamme, berceau design).</li>
+        <li><strong>Fixez le nombre d'articles</strong> : 30 lignes × 50 € de moyenne par ligne ≠ budget total ! Les invités se répartissent, chacun offrant un article ou une part.</li>
+        <li><strong>Soustrayez ce que vous avez déjà</strong> : prêts de la famille, cagnotte, douches de bébé organisées.</li>
+      </ol>
+
+      <div class="notice">💶 <strong>Ordres de grandeur utiles :</strong> siège auto 90-250 € · poussette 150-600 € · lit à barreaux 100-300 € · lit de change 60-150 € · couches (1 an) ≈ 450 € · lits de bébé et linge ≈ 150 €. Les trois premiers postes représentent souvent 60 % du total.</div>
+
+      <p>Pour dimensionner votre liste réelle, utilisez le <a href="index.html">générateur de liste de naissance</a> ; pour les quantités de vêtements, le <a href="vetements.html">compteur de vêtements</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Liste-De-Naissance.fr est un outil 100 % gratuit et indépendant. Votre liste reste dans votre navigateur : rien n'est envoyé, rien n'est publié.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de liste</a>
+      <a href="budget.html">Calculateur de budget</a>
+      <a href="vetements.html">Quantités de vêtements</a>
+      <a href="sac-maternite.html">Sac de maternité</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Liste-De-Naissance.fr — Tous droits réservés · Outil indicatif, à adapter à votre situation.</div>
+</footer>
+
+<script>
+(function(){
+  var PER_GUEST = {essentielle:25, complete:50, prestige:85};
+  var CATS = [
+    {name:"Chambre", part:30, ex:"Lit, matelas, table à langer, veilleuse"},
+    {name:"Promenade", part:25, ex:"Poussette, siège auto, sac à langer"},
+    {name:"Repas", part:15, ex:"Biberons, stérilisateur, chaise haute"},
+    {name:"Vêtements", part:12, ex:"Bodies, pyjamas, manteau"},
+    {name:"Change", part:10, ex:"Couches, lingettes, tapis de change"},
+    {name:"Toilette", part:8, ex:"Bain, serviettes, produits de soin"}
+  ];
+
+  function eur(n){
+    return Math.round(n).toLocaleString("fr-FR") + " €";
+  }
+
+  function render(){
+    var guests = parseInt(document.getElementById("guests").value, 10);
+    var type = document.getElementById("type").value;
+    var articles = parseInt(document.getElementById("articles").value, 10);
+    var already = parseInt(document.getElementById("already").value, 10) || 0;
+
+    if(isNaN(guests) || guests < 1){ alert("Indiquez au moins 1 invité."); return; }
+    if(isNaN(articles) || articles < 1){ alert("Indiquez un nombre d'articles valide."); return; }
+
+    var perGuest = PER_GUEST[type];
+    var gross = guests * perGuest;
+    var net = Math.max(0, gross - already);
+    var perArticle = net / articles;
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+
+    document.getElementById("total").textContent = eur(net);
+    document.getElementById("totalLabel").textContent = "Budget mobilisable estimé";
+    document.getElementById("resultSub").textContent =
+      guests + " invités × " + perGuest + " € en moyenne = " + eur(gross) +
+      (already > 0 ? ", moins " + eur(already) + " déjà réunis." : ".");
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Brut estimé<b>' + eur(gross) + '</b></div>' +
+      '<div class="eq">Déjà réuni<b>' + eur(already) + '</b></div>' +
+      '<div class="eq">Par article<b>' + eur(perArticle) + '</b></div>' +
+      '<div class="eq">Par invité<b>' + eur(perGuest) + '</b></div>';
+
+    // Tableau de répartition
+    var rows = "";
+    for(var i = 0; i < CATS.length; i++){
+      var c = CATS[i];
+      rows += '<tr><td class="left"><strong>' + c.name + '</strong></td><td>' + c.part + ' %</td><td>' +
+        eur(net * c.part / 100) + '</td><td class="left">' + c.ex + '</td></tr>';
+    }
+    rows += '<tr style="font-weight:700"><td class="left">Total</td><td>100 %</td><td>' + eur(net) + '</td><td class="left">—</td></tr>';
+    document.getElementById("repartition").innerHTML = rows;
+
+    var warn = document.getElementById("warn");
+    if(net === 0){
+      warn.style.display = "block";
+      warn.textContent = "✅ Vous avez déjà réuni l'intégralité du budget estimé : votre liste peut se limiter aux articles restants.";
+    } else if(net < 500){
+      warn.style.display = "block";
+      warn.textContent = "💡 Budget serré : concentrez la liste sur le siège auto, le lit et les couches — les postes où les prêts et la seconde main sont moins pertinents.";
+    } else if(net > 4000){
+      warn.style.display = "block";
+      warn.textContent = "✨ Budget confortable : pensez à orienter une partie vers une cagnotte dédiée aux gros postes, et à ajouter des articles « à vivre » (livres, coffret photo).";
+    } else {
+      warn.style.display = "none";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("guests").value = "40";
+    document.getElementById("type").value = "complete";
+    document.getElementById("articles").value = "30";
+    document.getElementById("already").value = "0";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+    document.getElementById("repartition").innerHTML = "";
+  });
+})();
+</script>
+
+</body>
+</html>
