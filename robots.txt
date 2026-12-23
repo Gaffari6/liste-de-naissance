@@ -3,4 +3,4 @@ Allow: /
 Disallow: /mentions-legales.html
 Disallow: /confidentialite.html
 
-Sitemap: https://gaffari6.github.io/liste-de-naissance/sitemap.xml
+Sitemap: https://liste-de-naissance.pages.dev/sitemap.xml
