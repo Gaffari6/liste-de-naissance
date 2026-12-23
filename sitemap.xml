@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://liste-de-naissance.pages.dev/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://liste-de-naissance.pages.dev/budget.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://liste-de-naissance.pages.dev/vetements.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://liste-de-naissance.pages.dev/sac-maternite.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://liste-de-naissance.pages.dev/faq.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://liste-de-naissance.pages.dev/contact.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://naissance-checklist.pages.dev/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://naissance-checklist.pages.dev/budget.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://naissance-checklist.pages.dev/vetements.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://naissance-checklist.pages.dev/sac-maternite.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://naissance-checklist.pages.dev/faq.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://naissance-checklist.pages.dev/contact.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
